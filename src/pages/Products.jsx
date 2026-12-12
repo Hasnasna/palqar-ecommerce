@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import "./Products.css";
@@ -8,17 +8,17 @@ function Products({ addToCart }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const [searchParams] = useSearchParams();
   const [search, setSearch] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState(
-    searchParams.get("category") || "All"
-  );
 
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const selectedCategory = searchParams.get("category") || "All";
+
+  // Fetch products from DummyJSON API
   useEffect(() => {
     const controller = new AbortController();
 
-    const fetchProducts = async () => {
+    async function fetchProducts() {
       try {
         setLoading(true);
         setError("");
@@ -43,32 +43,66 @@ function Products({ addToCart }) {
           setLoading(false);
         }
       }
-    };
+    }
 
     fetchProducts();
 
     return () => controller.abort();
   }, []);
 
-  const categories = [
-    "All",
-    ...new Set(products.map((product) => product.category))
-  ];
+  // Get unique categories from API
+  const categories = useMemo(() => {
+    return [
+      "All",
+      ...new Set(
+        products
+          .map((product) => product.category)
+          .filter(Boolean)
+      )
+    ];
+  }, [products]);
 
-  const filteredProducts = products.filter((product) => {
-    const searchText = search.toLowerCase();
+  // Update category in URL
+  const handleCategoryChange = (category) => {
+    const params = new URLSearchParams(searchParams);
 
-    const matchesSearch =
-      product.title.toLowerCase().includes(searchText) ||
-      product.description.toLowerCase().includes(searchText) ||
-      product.brand?.toLowerCase().includes(searchText);
+    if (category === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", category);
+    }
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      product.category === selectedCategory;
+    setSearchParams(params);
+  };
 
-    return matchesSearch && matchesCategory;
-  });
+  // Search and category filtering
+  const filteredProducts = useMemo(() => {
+    const searchText = search.trim().toLowerCase();
+
+    return products.filter((product) => {
+      const title = (product.title || "").toLowerCase();
+      const description = (product.description || "").toLowerCase();
+      const brand = (product.brand || "").toLowerCase();
+      const category = product.category || "";
+
+      const matchesSearch =
+        title.includes(searchText) ||
+        description.includes(searchText) ||
+        brand.includes(searchText);
+
+      const matchesCategory =
+        selectedCategory === "All" ||
+        category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    });
+  }, [products, search, selectedCategory]);
+
+  // Clear all filters
+  const clearFilters = () => {
+    setSearch("");
+    setSearchParams({});
+  };
 
   if (loading) {
     return (
@@ -93,14 +127,16 @@ function Products({ addToCart }) {
 
   return (
     <div className="products-page">
+
       <div className="products-heading">
         <h1>Our Products</h1>
         <p>Discover amazing products at great prices.</p>
       </div>
 
       <div className="product-filters">
+
         <input
-          type="text"
+          type="search"
           placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -108,21 +144,31 @@ function Products({ addToCart }) {
 
         <select
           value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
+          onChange={(e) => handleCategoryChange(e.target.value)}
         >
           {categories.map((category) => (
             <option key={category} value={category}>
-              {category}
+              {category.charAt(0).toUpperCase() + category.slice(1)}
             </option>
           ))}
         </select>
+
+        <button
+          type="button"
+          className="clear-filters-btn"
+          onClick={clearFilters}
+        >
+          Clear Filters
+        </button>
+
       </div>
 
       <p className="product-count">
-        Showing {filteredProducts.length} products
+        Showing {filteredProducts.length} of {products.length} products
       </p>
 
       <div className="product-list">
+
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product) => (
             <ProductCard
@@ -132,8 +178,15 @@ function Products({ addToCart }) {
             />
           ))
         ) : (
-          <p>No products found.</p>
+          <div className="products-message">
+            <h2>No products found</h2>
+            <p>Try another search or category.</p>
+            <button onClick={clearFilters}>
+              Show All Products
+            </button>
+          </div>
         )}
+
       </div>
     </div>
   );

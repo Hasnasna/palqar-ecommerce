@@ -1,16 +1,58 @@
-# React + Vite
+# ZIVO – E-commerce Product Listing and Details Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ZIVO is a responsive e-commerce web application developed as part of the Palqar Frontend Developer Internship assignment.
 
-Currently, two official plugins are available:
+## Features
+- Responsive home page and product listing.
+- Product data fetched from DummyJSON API.
+- Product search and category filtering.
+- Product details with images, price, rating and stock.
+- Shopping cart with quantity management.
+- Checkout and order history.
+- Demo admin login and dashboard.
+- Product, customer and order management.
+- Loading, error and invalid-product handling.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
+- React.js
+- JavaScript
+- React Router
+- HTML5
+- CSS3
+- DummyJSON API
+- LocalStorage
+- Vite
 
-## React Compiler
+## Installation and Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+git clone https://github.com/Hasnasna/palqar-ecommerce.git
+cd palqar-ecommerce
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run build
+```
+
+## Demo Admin Login
+- Email: admin@zivo.com
+- Password: admin123
+
+Note: This is a demonstration login. Admin authentication and application data use browser LocalStorage. This is not production-grade authentication or a backend database.
+
+## API
+https://dummyjson.com/products
+
+## Project Links
+- GitHub: https://github.com/Hasnasna/palqar-ecommerce
+- Live Application: Add your Vercel URL here.
+
+## Development Approach
+The application was developed using reusable React components and React Router for navigation. Product information is retrieved from the DummyJSON API. LocalStorage is used to maintain cart, order and demo admin data in the browser.
+
+## Deployment
+Deployed using Vercel with GitHub integration.

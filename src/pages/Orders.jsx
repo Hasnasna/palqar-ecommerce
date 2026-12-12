@@ -57,7 +57,7 @@ function Orders() {
 
       <div className="orders-header">
         <div>
-          <span className="orders-label">PALQAR ACCOUNT</span>
+          <span className="orders-label">ZIVO ACCOUNT</span>
           <h1>My Orders</h1>
           <p>Track and manage all your purchases.</p>
         </div>

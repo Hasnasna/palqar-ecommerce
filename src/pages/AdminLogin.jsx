@@ -15,7 +15,7 @@ function AdminLogin() {
 
     // Demo admin credentials
     if (
-      email === "admin@palqar.com" &&
+      email === "admin@zivo.com" &&
       password === "admin123"
     ) {
       localStorage.setItem("adminLoggedIn", "true");
@@ -29,7 +29,7 @@ function AdminLogin() {
     <div className="admin-login-page">
       <div className="admin-login-card">
 
-        <h1>PALQAR</h1>
+        <h1>ZIVO</h1>
         <span className="admin-label">ADMIN PORTAL</span>
 
         <h2>Welcome Back!</h2>
@@ -55,7 +55,9 @@ function AdminLogin() {
             required
           />
 
-          {error && <p className="admin-error">{error}</p>}
+          {error && (
+            <p className="admin-error">{error}</p>
+          )}
 
           <button type="submit">
             Login to Dashboard
@@ -64,7 +66,7 @@ function AdminLogin() {
         </form>
 
         <p className="admin-footer">
-          Palqar E-commerce Management
+          ZIVO E-commerce Management
         </p>
 
       </div>

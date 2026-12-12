@@ -162,7 +162,7 @@ function AdminDashboard() {
       {/* HEADER */}
       <div className="admin-header">
         <div>
-          <h1>Palqar Admin Dashboard</h1>
+          <h1>ZIVO Admin Dashboard</h1>
           <p>Welcome, Admin!</p>
         </div>
 

@@ -2,6 +2,14 @@
 import { useState, useEffect } from "react";
 import "./Orders.css";
 
+// Format prices consistently
+const formatPrice = (price) => {
+  return Number(price || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};
+
 function Orders() {
   const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState("");
@@ -35,12 +43,18 @@ function Orders() {
     );
 
     setOrders(updatedOrders);
-    localStorage.setItem("orders", JSON.stringify(updatedOrders));
+
+    localStorage.setItem(
+      "orders",
+      JSON.stringify(updatedOrders)
+    );
   };
 
-  // Filter orders
+  // Filter orders by Order ID
   const filteredOrders = orders.filter((order) =>
-    String(order.id).toLowerCase().includes(search.toLowerCase())
+    String(order.id)
+      .toLowerCase()
+      .includes(search.toLowerCase().trim())
   );
 
   // Get order status
@@ -48,6 +62,7 @@ function Orders() {
     return status || "Pending";
   };
 
+  // Get status CSS class
   const getStatusClass = (status) => {
     return getStatus(status).toLowerCase();
   };
@@ -55,6 +70,7 @@ function Orders() {
   return (
     <div className="orders-page">
 
+      {/* HEADER */}
       <div className="orders-header">
         <div>
           <span className="orders-label">ZIVO ACCOUNT</span>
@@ -68,7 +84,7 @@ function Orders() {
         </div>
       </div>
 
-      {/* Search */}
+      {/* SEARCH */}
       <div className="orders-search">
         <input
           type="text"
@@ -77,16 +93,22 @@ function Orders() {
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <button type="button">Search</button>
+        <button
+          type="button"
+          onClick={() => setSearch(search.trim())}
+        >
+          Search
+        </button>
       </div>
 
-      {/* Order List */}
+      {/* ORDER LIST */}
       <div className="orders-list">
 
         {filteredOrders.length === 0 ? (
           <div className="no-orders">
             <div className="empty-icon">📦</div>
             <h2>No Orders Found</h2>
+
             <p>
               {search
                 ? "Try searching with another Order ID."
@@ -96,6 +118,7 @@ function Orders() {
         ) : (
           filteredOrders.map((order) => {
             const status = getStatus(order.status);
+
             const items = Array.isArray(order.items)
               ? order.items
               : [];
@@ -103,16 +126,18 @@ function Orders() {
             return (
               <div className="order-card" key={order.id}>
 
-                {/* Card Header */}
+                {/* CARD HEADER */}
                 <div className="order-card-header">
                   <div>
                     <span className="order-small-label">
                       ORDER ID
                     </span>
+
                     <h3>#{order.id}</h3>
+
                     <p>
                       {order.date
-                        ? new Date(order.date).toLocaleString()
+                        ? order.date
                         : "Date unavailable"}
                     </p>
                   </div>
@@ -124,23 +149,28 @@ function Orders() {
                   </span>
                 </div>
 
-                {/* Products */}
+                {/* PRODUCTS */}
                 <div className="order-products">
                   <h4>Products Ordered</h4>
 
                   {items.map((item, index) => (
-                    <div className="order-product" key={index}>
+                    <div className="order-product" key={`${item.id}-${index}`}>
                       <div>
-                        <strong>{item.name}</strong>
-                        <span>Quantity: {item.quantity || 1}</span>
+                        <strong>
+                          {item.name || item.title || "Product"}
+                        </strong>
+
+                        <span>
+                          Quantity: {item.quantity || 1}
+                        </span>
                       </div>
 
                       <strong>
                         ₹
-                        {(
+                        {formatPrice(
                           Number(item.price || 0) *
                           Number(item.quantity || 1)
-                        ).toLocaleString("en-IN")}
+                        )}
                       </strong>
                     </div>
                   ))}
@@ -150,16 +180,16 @@ function Orders() {
                   )}
                 </div>
 
-                {/* Total */}
+                {/* TOTAL */}
                 <div className="order-total">
                   <span>Total Amount</span>
+
                   <h2>
-                    ₹
-                    {Number(order.total || 0).toLocaleString("en-IN")}
+                    ₹{formatPrice(order.total)}
                   </h2>
                 </div>
 
-                {/* Customer Details */}
+                {/* CUSTOMER DETAILS */}
                 <div className="order-customer">
                   <h4>Delivery Details</h4>
 
@@ -184,41 +214,47 @@ function Orders() {
                   </p>
                 </div>
 
-                {/* Progress */}
+                {/* ORDER PROGRESS */}
                 {status !== "Cancelled" && (
                   <div className="order-progress">
                     <div className="progress-track">
-                      {["Pending", "Confirmed", "Shipped", "Delivered"].map(
-                        (step, index) => {
-                          const stages = [
-                            "Pending",
-                            "Confirmed",
-                            "Shipped",
-                            "Delivered",
-                          ];
 
-                          const currentIndex = stages.indexOf(status);
+                      {[
+                        "Pending",
+                        "Confirmed",
+                        "Shipped",
+                        "Delivered",
+                      ].map((step, index) => {
+                        const stages = [
+                          "Pending",
+                          "Confirmed",
+                          "Shipped",
+                          "Delivered",
+                        ];
 
-                          return (
-                            <div
-                              className={`progress-step ${
-                                currentIndex >= index ? "active" : ""
-                              }`}
-                              key={step}
-                            >
-                              <span className="progress-dot">
-                                {currentIndex >= index ? "✓" : ""}
-                              </span>
-                              <span>{step}</span>
-                            </div>
-                          );
-                        }
-                      )}
+                        const currentIndex = stages.indexOf(status);
+
+                        return (
+                          <div
+                            className={`progress-step ${
+                              currentIndex >= index ? "active" : ""
+                            }`}
+                            key={step}
+                          >
+                            <span className="progress-dot">
+                              {currentIndex >= index ? "✓" : ""}
+                            </span>
+
+                            <span>{step}</span>
+                          </div>
+                        );
+                      })}
+
                     </div>
                   </div>
                 )}
 
-                {/* Actions */}
+                {/* ACTIONS */}
                 {status === "Pending" && (
                   <div className="order-actions">
                     <button

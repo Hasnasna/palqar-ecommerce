@@ -12,6 +12,11 @@ function Products({ addToCart }) {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // Read search keyword from Navbar URL
+  useEffect(() => {
+    setSearch(searchParams.get("search") || "");
+  }, [searchParams]);
+
   const selectedCategory = searchParams.get("category") || "All";
 
   // Fetch products from DummyJSON API
@@ -55,10 +60,8 @@ function Products({ addToCart }) {
     return [
       "All",
       ...new Set(
-        products
-          .map((product) => product.category)
-          .filter(Boolean)
-      )
+        products.map((product) => product.category).filter(Boolean)
+      ),
     ];
   }, [products]);
 
@@ -75,7 +78,7 @@ function Products({ addToCart }) {
     setSearchParams(params);
   };
 
-  // Search and category filtering
+  // Search products across all loaded products
   const filteredProducts = useMemo(() => {
     const searchText = search.trim().toLowerCase();
 
@@ -83,27 +86,30 @@ function Products({ addToCart }) {
       const title = (product.title || "").toLowerCase();
       const description = (product.description || "").toLowerCase();
       const brand = (product.brand || "").toLowerCase();
-      const category = product.category || "";
+      const category = (product.category || "").toLowerCase();
 
       const matchesSearch =
+        !searchText ||
         title.includes(searchText) ||
         description.includes(searchText) ||
-        brand.includes(searchText);
+        brand.includes(searchText) ||
+        category.includes(searchText);
 
       const matchesCategory =
         selectedCategory === "All" ||
-        category === selectedCategory;
+        product.category === selectedCategory;
 
       return matchesSearch && matchesCategory;
     });
   }, [products, search, selectedCategory]);
 
-  // Clear all filters
+  // Clear search and category filters
   const clearFilters = () => {
     setSearch("");
     setSearchParams({});
   };
 
+  // Loading state
   if (loading) {
     return (
       <div className="products-message">
@@ -113,11 +119,13 @@ function Products({ addToCart }) {
     );
   }
 
+  // Error state
   if (error) {
     return (
       <div className="products-message">
         <h2>Something went wrong</h2>
         <p>{error}</p>
+
         <button onClick={() => window.location.reload()}>
           Try Again
         </button>
@@ -128,16 +136,18 @@ function Products({ addToCart }) {
   return (
     <div className="products-page">
 
+      {/* PAGE HEADING */}
       <div className="products-heading">
         <h1>Our Products</h1>
         <p>Discover amazing products at great prices.</p>
       </div>
 
+      {/* SEARCH AND FILTERS */}
       <div className="product-filters">
 
         <input
           type="search"
-          placeholder="Search products..."
+          placeholder="Search by product, brand or category..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -163,31 +173,40 @@ function Products({ addToCart }) {
 
       </div>
 
+      {/* PRODUCT COUNT */}
       <p className="product-count">
         Showing {filteredProducts.length} of {products.length} products
       </p>
 
-      <div className="product-list">
-
-        {filteredProducts.length > 0 ? (
-          filteredProducts.map((product) => (
+      {/* PRODUCT LIST */}
+      {filteredProducts.length > 0 ? (
+        <div className="product-list">
+          {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
               onAddToCart={addToCart}
             />
-          ))
-        ) : (
-          <div className="products-message">
-            <h2>No products found</h2>
-            <p>Try another search or category.</p>
-            <button onClick={clearFilters}>
-              Show All Products
-            </button>
-          </div>
-        )}
+          ))}
+        </div>
+      ) : (
+        <div className="products-message">
+          <h2>No Products Found</h2>
 
-      </div>
+          <p>
+            {search.trim()
+              ? `We couldn't find any products matching "${search.trim()}".`
+              : "No products are available in this category."}
+          </p>
+
+          <p>Try another product name or clear your filters.</p>
+
+          <button onClick={clearFilters}>
+            Show All Products
+          </button>
+        </div>
+      )}
+
     </div>
   );
 }

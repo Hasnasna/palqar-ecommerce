@@ -18,10 +18,19 @@ function ProductCard({ product, onAddToCart }) {
       ? product.price / (1 - discount / 100)
       : null;
 
+  // Add to cart
   const handleAddToCart = () => {
     if (typeof onAddToCart === "function" && stock !== 0) {
       onAddToCart(product);
       alert(`${productName} added to cart!`);
+    }
+  };
+
+  // Buy Now: Add product and navigate to checkout
+  const handleBuyNow = () => {
+    if (typeof onAddToCart === "function" && stock > 0) {
+      onAddToCart(product);
+      navigate("/checkout");
     }
   };
 
@@ -91,6 +100,14 @@ function ProductCard({ product, onAddToCart }) {
             disabled={stock === 0}
           >
             Add to Cart
+          </button>
+
+          <button
+            className="buy-now-btn"
+            onClick={handleBuyNow}
+            disabled={stock <= 0 || typeof onAddToCart !== "function"}
+          >
+            Buy Now
           </button>
 
           <button

@@ -38,7 +38,9 @@ function ProductDetails({ addToCart }) {
         const data = await response.json();
 
         const productImages = [
-          ...new Set([data.thumbnail, ...(data.images || [])].filter(Boolean)),
+          ...new Set(
+            [data.thumbnail, ...(data.images || [])].filter(Boolean)
+          ),
         ];
 
         const formattedProduct = {
@@ -75,7 +77,7 @@ function ProductDetails({ addToCart }) {
 
   // Add product to cart
   const handleAddToCart = () => {
-    if (product && typeof addToCart === "function") {
+    if (product && product.stock > 0 && typeof addToCart === "function") {
       addToCart(product);
       alert(`${product.name} added to cart!`);
     }
@@ -164,15 +166,19 @@ function ProductDetails({ addToCart }) {
           )}
 
           <p className="details-rating">
-            ⭐ {product.rating} / 5
+            ⭐ {Number(product.rating).toFixed(1)} / 5
           </p>
 
+          {/* PRICE IN INDIAN RUPEES */}
           <p className="details-price">
-            ${product.price}
+            ₹{Number(product.price).toLocaleString("en-IN", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
           </p>
 
           <p className="details-discount">
-            {product.discountPercentage}% discount
+            {Number(product.discountPercentage).toFixed(2)}% discount
           </p>
 
           <p className="details-stock">

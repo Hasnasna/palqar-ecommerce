@@ -3,6 +3,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Checkout.css";
 
+// Format prices consistently
+const formatPrice = (price) => {
+  return Number(price || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};
+
 function Checkout({ cart, clearCart, setCart }) {
   const [placedOrder, setPlacedOrder] = useState(null);
 
@@ -15,20 +23,28 @@ function Checkout({ cart, clearCart, setCart }) {
     if (existing) {
       existing.quantity += 1;
     } else {
-      groups.push({ ...item, quantity: 1 });
+      groups.push({
+        ...item,
+        quantity: 1,
+      });
     }
 
     return groups;
   }, []);
 
+  // Calculate total amount
   const total = groupedItems.reduce(
-    (sum, item) => sum + Number(item.price) * item.quantity,
+    (sum, item) =>
+      sum + Number(item.price || 0) * item.quantity,
     0
   );
 
   // Increase quantity
   const increaseQuantity = (productId) => {
-    const product = cart.find((item) => item.id === productId);
+    const product = cart.find(
+      (item) => item.id === productId
+    );
+
     if (product) {
       setCart((prev) => [...prev, product]);
     }
@@ -41,7 +57,9 @@ function Checkout({ cart, clearCart, setCart }) {
     );
 
     if (index !== -1) {
-      setCart((prev) => prev.filter((_, i) => i !== index));
+      setCart((prev) =>
+        prev.filter((_, i) => i !== index)
+      );
     }
   };
 
@@ -72,6 +90,7 @@ function Checkout({ cart, clearCart, setCart }) {
       date: new Date().toLocaleString(),
       items: groupedItems.map((item) => ({
         ...item,
+        name: item.name || item.title,
         price: Number(item.price),
       })),
       total,
@@ -79,6 +98,7 @@ function Checkout({ cart, clearCart, setCart }) {
       status: "Pending",
     };
 
+    // Save order in LocalStorage
     const existingOrders = JSON.parse(
       localStorage.getItem("orders") || "[]"
     );
@@ -110,18 +130,23 @@ function Checkout({ cart, clearCart, setCart }) {
 
           {placedOrder.items.map((item) => (
             <div key={item.id}>
-              <p>{item.name} × {item.quantity}</p>
               <p>
-                ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                {item.name} × {item.quantity}
+              </p>
+
+              <p>
+                ₹{formatPrice(item.price * item.quantity)}
               </p>
             </div>
           ))}
 
           <h2>
-            Total: ₹{placedOrder.total.toLocaleString("en-IN")}
+            Total: ₹{formatPrice(placedOrder.total)}
           </h2>
 
-          <p>Delivery Address: {placedOrder.customer.address}</p>
+          <p>
+            Delivery Address: {placedOrder.customer.address}
+          </p>
 
           <Link to="/orders">
             <button>View My Orders</button>
@@ -141,6 +166,7 @@ function Checkout({ cart, clearCart, setCart }) {
       <div className="checkout">
         <h1>Checkout</h1>
         <h2>Your cart is empty!</h2>
+
         <Link to="/products">
           <button>Continue Shopping</button>
         </Link>
@@ -153,22 +179,26 @@ function Checkout({ cart, clearCart, setCart }) {
       <h1>Checkout</h1>
 
       <div className="checkout-layout">
+
+        {/* ORDER SUMMARY */}
         <section className="order-summary">
           <h2>Order Summary</h2>
 
           {groupedItems.map((item) => (
             <div className="checkout-item" key={item.id}>
-              <h3>{item.name}</h3>
+              <h3>{item.name || item.title}</h3>
 
               <p>
-                Price: ₹{Number(item.price).toLocaleString("en-IN")}
+                Price: ₹{formatPrice(item.price)}
               </p>
 
+              {/* QUANTITY CONTROLS */}
               <div className="quantity-controls">
                 <button
                   type="button"
                   onClick={() => decreaseQuantity(item.id)}
                   disabled={item.quantity === 1}
+                  aria-label="Decrease quantity"
                 >
                   −
                 </button>
@@ -178,6 +208,7 @@ function Checkout({ cart, clearCart, setCart }) {
                 <button
                   type="button"
                   onClick={() => increaseQuantity(item.id)}
+                  aria-label="Increase quantity"
                 >
                   +
                 </button>
@@ -185,7 +216,9 @@ function Checkout({ cart, clearCart, setCart }) {
 
               <p>
                 Subtotal: ₹
-                {(Number(item.price) * item.quantity).toLocaleString("en-IN")}
+                {formatPrice(
+                  Number(item.price) * item.quantity
+                )}
               </p>
 
               <button
@@ -198,10 +231,11 @@ function Checkout({ cart, clearCart, setCart }) {
           ))}
 
           <h2>
-            Total Amount: ₹{total.toLocaleString("en-IN")}
+            Total Amount: ₹{formatPrice(total)}
           </h2>
         </section>
 
+        {/* CUSTOMER DETAILS */}
         <section className="customer-details">
           <h2>Delivery Details</h2>
 
@@ -238,10 +272,11 @@ function Checkout({ cart, clearCart, setCart }) {
             />
 
             <button type="submit">
-              Place Order · ₹{total.toLocaleString("en-IN")}
+              Place Order · ₹{formatPrice(total)}
             </button>
           </form>
         </section>
+
       </div>
     </div>
   );

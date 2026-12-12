@@ -13,8 +13,6 @@ import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Orders";
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   // Load cart from localStorage
@@ -53,8 +51,6 @@ function App() {
       <Navbar cartCount={cart.length} />
 
       <Routes>
-
-        {/* Home Page */}
         <Route
           path="/"
           element={
@@ -66,7 +62,6 @@ function App() {
           }
         />
 
-        {/* Product Listing Page */}
         <Route
           path="/products"
           element={
@@ -77,17 +72,13 @@ function App() {
           }
         />
 
-        {/* Individual Product Details Page */}
         <Route
           path="/product/:id"
           element={
-            <ProductDetails
-              addToCart={addToCart}
-            />
+            <ProductDetails addToCart={addToCart} />
           }
         />
 
-        {/* Checkout Page */}
         <Route
           path="/checkout"
           element={
@@ -99,40 +90,20 @@ function App() {
           }
         />
 
-        {/* My Orders Page */}
         <Route
           path="/orders"
           element={<Orders />}
         />
 
-        {/* Admin Login */}
-        <Route
-          path="/admin-login"
-          element={<AdminLogin />}
-        />
-
-        {/* Admin Dashboard */}
-        <Route
-          path="/admin"
-          element={<AdminDashboard />}
-        />
-
-        {/* 404 Page */}
         <Route
           path="*"
           element={
-            <div style={{
-              textAlign: "center",
-              marginTop: "100px"
-            }}>
+            <div style={{ textAlign: "center", marginTop: "100px" }}>
               <h1>404 - Page Not Found</h1>
-              <p>
-                The page you are looking for does not exist.
-              </p>
+              <p>The page you are looking for does not exist.</p>
             </div>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );

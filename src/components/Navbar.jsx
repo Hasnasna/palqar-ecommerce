@@ -39,7 +39,6 @@ function Navbar({ cartCount = 0 }) {
           🛒 Cart <span className="cart-count">{cartCount}</span>
         </Link>
         <Link to="/orders">My Orders</Link>
-        <Link to="/admin-login">Admin</Link>
       </div>
     </nav>
   );

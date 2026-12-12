@@ -49,7 +49,7 @@ https://dummyjson.com/products
 
 ## Project Links
 - GitHub: https://github.com/Hasnasna/palqar-ecommerce
-- Live Application: Add your Vercel URL here.
+- Live Application: https://zivo-ecommerce.vercel.app
 
 ## Development Approach
 The application was developed using reusable React components and React Router for navigation. Product information is retrieved from the DummyJSON API. LocalStorage is used to maintain cart, order and demo admin data in the browser.

@@ -19,7 +19,7 @@ function Navbar({ cartCount = 0 }) {
   return (
     <nav className="navbar">
       <div className="logo">
-        <Link to="/">PALQAR</Link>
+        <Link to="/">ZIVO</Link>
       </div>
 
       <form className="search-box" onSubmit={handleSearch}>

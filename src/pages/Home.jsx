@@ -41,7 +41,7 @@ function Home({ cart, addToCart, removeFromCart }) {
       {/* Hero Banner */}
       <section className="hero">
         <div className="hero-content">
-          <span className="hero-label">WELCOME TO PALQAR</span>
+          <span className="hero-label">WELCOME TO ZIVO</span>
 
           <h1>Everything You Love, All in One Place.</h1>
 
@@ -142,11 +142,11 @@ function Home({ cart, addToCart, removeFromCart }) {
 
       {/* Footer */}
       <footer className="home-footer">
-        <h2>PALQAR</h2>
+        <h2>ZIVO</h2>
 
         <p>Your one-stop destination for online shopping.</p>
 
-        <p>© 2026 Palqar. All rights reserved.</p>
+        <p>© 2026 ZIVO. All rights reserved.</p>
       </footer>
 
     </div>

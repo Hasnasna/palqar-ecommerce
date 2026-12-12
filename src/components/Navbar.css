@@ -1,0 +1,159 @@
+
+/* =========================
+   MAIN NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 14px 4%;
+  background: #131921;
+  min-height: 75px;
+  flex-wrap: wrap;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* LOGO */
+
+.logo a {
+  font-size: 29px;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #ff9900;
+}
+
+/* SEARCH */
+
+.search-box {
+  display: flex;
+  flex: 1;
+  max-width: 550px;
+  height: 42px;
+  min-width: 0;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 15px;
+  border: none;
+  outline: none;
+  border-radius: 5px 0 0 5px;
+  box-sizing: border-box;
+}
+
+.search-box button {
+  padding: 10px 22px;
+  background: #febd69;
+  color: #131921;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.search-box button:hover {
+  background: #f3a847;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: #febd69;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 3%;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  .search-box {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .nav-links {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 15px 12px;
+    gap: 14px;
+  }
+
+  .logo a {
+    font-size: 25px;
+  }
+
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px 8px;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .search-box {
+    height: 40px;
+  }
+
+  .search-box input {
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  .search-box button {
+    padding: 9px 15px;
+    font-size: 12px;
+  }
+}
